@@ -1,0 +1,360 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Candy Color Palette */
+  --candy-pink: #ff4d9e;
+  --candy-magenta: #e0007a;
+  --candy-purple: #c026d3;
+  --candy-sky: #38bdf8;
+  --candy-sky-dark: #0ea5e9;
+  --candy-yellow: #fbbf24;
+  --candy-gold: #f59e0b;
+  --candy-cream: #fff9f0;
+  --candy-white: #ffffff;
+  --candy-bg: #fce7f3;
+  --candy-bg2: #fdf4ff;
+
+  /* Design tokens */
+  --background: #fce7f3;
+  --foreground: #1a0a2e;
+  --card: #ffffff;
+  --card-foreground: #1a0a2e;
+  --popover: #ffffff;
+  --popover-foreground: #1a0a2e;
+  --primary: #e0007a;
+  --primary-foreground: #ffffff;
+  --secondary: #fdf4ff;
+  --secondary-foreground: #1a0a2e;
+  --muted: #fce7f3;
+  --muted-foreground: #6b3a5e;
+  --accent: #ff4d9e;
+  --accent-foreground: #ffffff;
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: #f9a8d4;
+  --input: #fce7f3;
+  --ring: #e0007a;
+  --radius: 1rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-nunito), 'Nunito', system-ui, sans-serif;
+  --font-display: var(--font-nunito), 'Nunito', system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+/* ============================================
+   FLOATING CANDY ANIMATION (top → bottom, full page)
+   ============================================ */
+@keyframes candy-fall {
+  0% {
+    transform: translateY(-200px) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.25;
+  }
+  92% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(calc(100vh + 200px)) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.candy-particle {
+  position: fixed;
+  top: -200px;
+  pointer-events: none;
+  z-index: 1;
+  animation: candy-fall linear infinite;
+  will-change: transform;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.08));
+}
+
+/* ============================================
+   CANDY BUTTON STYLES
+   ============================================ */
+.btn-candy-primary {
+  background: linear-gradient(135deg, #ff4d9e 0%, #e0007a 50%, #c026d3 100%);
+  color: #fff;
+  font-weight: 800;
+  border-radius: 9999px;
+  border: 3px solid rgba(255,255,255,0.4);
+  box-shadow: 0 4px 24px rgba(224, 0, 122, 0.45), inset 0 1px 0 rgba(255,255,255,0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  cursor: pointer;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  letter-spacing: 0.01em;
+}
+.btn-candy-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 32px rgba(224, 0, 122, 0.55), inset 0 1px 0 rgba(255,255,255,0.35);
+  filter: brightness(1.07);
+}
+.btn-candy-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-candy-cyan {
+  background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 50%, #0284c7 100%);
+  color: #fff;
+  font-weight: 800;
+  border-radius: 9999px;
+  border: 3px solid rgba(255,255,255,0.4);
+  box-shadow: 0 4px 24px rgba(14, 165, 233, 0.45), inset 0 1px 0 rgba(255,255,255,0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  cursor: pointer;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+.btn-candy-cyan:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 32px rgba(14, 165, 233, 0.6), inset 0 1px 0 rgba(255,255,255,0.35);
+  filter: brightness(1.07);
+}
+.btn-candy-cyan:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ============================================
+   CANDY CARD GLOW
+   ============================================ */
+.candy-card-pink {
+  background: linear-gradient(135deg, rgba(255,77,158,0.12) 0%, rgba(224,0,122,0.08) 100%);
+  border: 2px solid rgba(255,77,158,0.35);
+  box-shadow: 0 0 24px rgba(255,77,158,0.15), inset 0 1px 0 rgba(255,255,255,0.5);
+}
+
+.candy-card-cyan {
+  background: linear-gradient(135deg, rgba(56,189,248,0.12) 0%, rgba(14,165,233,0.08) 100%);
+  border: 2px solid rgba(56,189,248,0.35);
+  box-shadow: 0 0 24px rgba(56,189,248,0.15), inset 0 1px 0 rgba(255,255,255,0.5);
+}
+
+/* ============================================
+   PROMO CODE FIELD
+   ============================================ */
+.promo-field {
+  background: rgba(255,255,255,0.9);
+  border: 2px dashed #e0007a;
+  border-radius: 9999px;
+  color: #e0007a;
+  font-weight: 900;
+  font-size: 1.25rem;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 2px 12px rgba(224,0,122,0.12);
+}
+.promo-field:hover {
+  background: #fff0f6;
+  box-shadow: 0 4px 20px rgba(224,0,122,0.2);
+}
+
+/* ============================================
+   GLASSMORPHISM SECTIONS
+   ============================================ */
+.section-glass {
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255,255,255,0.7);
+  box-shadow: 0 8px 40px rgba(224,0,122,0.06);
+}
+
+/* ============================================
+   HERO MEDIA
+   ============================================ */
+.hero-media-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 3px solid rgba(255,255,255,0.5);
+  box-shadow:
+    0 0 0 1px rgba(224,0,122,0.2),
+    0 20px 60px rgba(224,0,122,0.2),
+    0 8px 24px rgba(0,0,0,0.1);
+}
+
+/* ============================================
+   FAQ ACCORDION
+   ============================================ */
+.faq-item {
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1.5px solid rgba(224,0,122,0.18);
+  background: rgba(255,255,255,0.75);
+  transition: box-shadow 0.2s ease;
+}
+.faq-item:hover {
+  box-shadow: 0 4px 20px rgba(224,0,122,0.1);
+}
+
+/* ============================================
+   MODAL / POPUP
+   ============================================ */
+.popup-overlay {
+  background: rgba(26, 10, 46, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* ============================================
+   STICKY MOBILE BAR
+   ============================================ */
+.sticky-bar {
+  background: linear-gradient(90deg, #1a0a2e 0%, #2d0a4e 100%);
+  border-top: 2px solid rgba(255,77,158,0.4);
+  box-shadow: 0 -4px 20px rgba(224,0,122,0.2);
+}
+
+/* ============================================
+   SECTION HEADINGS
+   ============================================ */
+.section-title {
+  background: linear-gradient(135deg, #e0007a 0%, #c026d3 60%, #ff4d9e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+/* ============================================
+   BRAND TITLE TREATMENT
+   ============================================ */
+.brand-title {
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-shadow: 0 2px 0 rgba(0,0,0,0.12);
+}
+
+/* ============================================
+   SCREENSHOT GALLERY
+   ============================================ */
+.gallery-thumb {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+.gallery-thumb:hover {
+  transform: scale(1.03);
+  box-shadow: 0 12px 40px rgba(224,0,122,0.2);
+}
+
+/* ============================================
+   FACT CARD
+   ============================================ */
+.fact-card {
+  background: rgba(255,255,255,0.8);
+  border: 2px solid rgba(255,77,158,0.2);
+  border-radius: 1.25rem;
+  box-shadow: 0 4px 20px rgba(224,0,122,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.fact-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(224,0,122,0.14);
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #fce7f3;
+}
+::-webkit-scrollbar-thumb {
+  background: #f9a8d4;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e0007a;
+}
+
+/* ============================================
+   STEP CARD
+   ============================================ */
+.step-number {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #ff4d9e, #e0007a);
+  color: #fff;
+  font-weight: 900;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(224,0,122,0.35);
+  flex-shrink: 0;
+}
+
+/* ============================================
+   COPY FEEDBACK
+   ============================================ */
+@keyframes pop-in {
+  0% { transform: scale(0.7); opacity: 0; }
+  70% { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.copy-feedback {
+  animation: pop-in 0.25s ease forwards;
+}
+
+/* ============================================
+   PULSE RING (CTA attention)
+   ============================================ */
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(224,0,122,0.5), 0 4px 24px rgba(224,0,122,0.45); }
+  70% { box-shadow: 0 0 0 12px rgba(224,0,122,0), 0 4px 24px rgba(224,0,122,0.45); }
+  100% { box-shadow: 0 0 0 0 rgba(224,0,122,0), 0 4px 24px rgba(224,0,122,0.45); }
+}
+.btn-pulse {
+  animation: pulse-ring 2.2s cubic-bezier(0.4,0,0.6,1) infinite;
+}
